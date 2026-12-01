@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>allsneg converter</title><meta name="description" content="Перекрасьте SVG в белый с прозрачностью 50%. Бесплатно, прямо в браузере."><style>
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f5f7;background:#111214}*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:40px 24px 60px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:75px}.brand{font-weight:650;font-size:18px;letter-spacing:-.6px}.brand span{color:#bab6ff}.local{font-size:14px;color:#a6a7af}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-2.5px;line-height:1.07;margin:0 0 20px;font-weight:600}.intro{font-size:18px;line-height:1.6;color:#a6a7af;max-width:620px;margin:0}.settings{display:flex;gap:12px;margin:28px 0}.pill{border:1px solid #383940;border-radius:8px;padding:10px 14px;font-size:14px;display:flex;align-items:center;gap:9px}.swatch{width:14px;height:14px;border-radius:4px;background:white}.muted{color:#a6a7af}.drop{border:1px dashed #62616e;border-radius:18px;min-height:255px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px;background:#1a1b1f;transition:background .15s,border-color .15s}.drop.over{border-color:#bcb8ff;background:#262435}.drop-icon{color:#c3bfff;margin-bottom:18px}.drop h2{font-size:20px;margin:0 0 10px;font-weight:500}.drop p{margin:0 0 24px;font-size:14px;color:#a6a7af}button,.pick{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:0;border-radius:8px;padding:12px 19px;background:#c4beff;color:#1b1835;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:hover,.pick:hover{background:#d7d2ff}button:focus-visible,.pick:focus-visible{outline:3px solid white;outline-offset:4px}.secondary{background:#292a31;color:#f5f5f7}.secondary:hover{background:#383941}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.pick:has(input:focus-visible){outline:3px solid white;outline-offset:4px}.note{font-size:14px;line-height:1.6;color:#a6a7af;margin:16px 0 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:38px 0 16px}.toolbar h2{font-size:18px;font-weight:500;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.card{border:1px solid #35363c;border-radius:12px;overflow:hidden;background:#1a1b1f}.preview{display:grid;grid-template-columns:1fr 1fr;min-height:130px;background-color:#25262b;background-image:linear-gradient(45deg,#2c2d33 25%,transparent 25%),linear-gradient(-45deg,#2c2d33 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2c2d33 75%),linear-gradient(-45deg,transparent 75%,#2c2d33 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}.sample{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.sample+ .sample{border-left:1px solid #44454d}.sample img{width:54px;height:54px;object-fit:contain}.sample span{font-size:12px;color:#c2c2cb}.card-body{padding:16px}.filename{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:14px}.card button{width:100%}.errors{color:#ffb5b5;font-size:14px;line-height:1.5;white-space:pre-line}footer{margin-top:48px;color:#a6a7af;font-size:14px;line-height:1.6;border-top:1px solid #2e2f35;padding-top:20px} [hidden]{display:none!important}@media(max-width:580px){main{padding:24px 18px}header{margin-bottom:48px}.local{font-size:12px}h1{letter-spacing:-1.5px}.toolbar{align-items:flex-start;flex-direction:column}.drop h2{font-size:18px}}
+</style></head>
+<body><main><header><div class="brand">svg<span> / </span>white</div><div class="local">Всё остаётся в браузере</div></header>
+<h1>allsneg converter</h1><p class="intro">Загрузи иконки — получи #FFFFFF с прозрачностью 50%. Те же имена, тот же векторный формат.</p>
+<div class="settings"><div class="pill"><span class="swatch"></span>#FFFFFF</div><div class="pill"><span class="muted">Непрозрачность</span> 50%</div></div>
+<section class="drop" id="drop" aria-label="Загрузка SVG"><svg class="drop-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="5" y="4" width="26" height="28" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="M13 14l-4 4 4 4m10-8 4 4-4 4m-3-10-4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Перетащи SVG сюда</h2><p>Один файл или сразу целую коллекцию</p><label class="pick">Выбрать файлы<input id="files" type="file" accept=".svg,image/svg+xml" multiple aria-label="Выбрать SVG-файлы"></label></section>
+<p class="note">Без установки и регистрации. Оригиналы останутся без изменений. Версия 3 · Экспорт для Figma.</p><p id="status" role="status" aria-live="polite" class="note"></p><p id="errors" role="alert" class="errors"></p>
+<section id="converted" hidden><div class="toolbar"><h2 id="count">Готово</h2><div class="actions"><button id="clear" class="secondary">Очистить</button><button id="download-all">Скачать всё ZIP</button></div></div><div id="results" class="results"></div></section>
+<footer>Заливки, обводки и градиенты становятся белыми. В каждом контуре: белый цвет и непрозрачность заливки / обводки 50%. Без цветовых фильтров и CSS.<br>Файлы сохраняются с исходными именами. Если такое имя уже есть в папке загрузок, браузер может добавить номер.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+let items=[],busy=false;
+async function convert(text){
+ if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('SVG с DTD не поддерживается. Экспортируй обычный SVG.');
+ const doc=new DOMParser().parseFromString(text,'image/svg+xml'),root=doc.documentElement;
+ if(doc.querySelector('parsererror')||root.localName!=='svg'||root.namespaceURI!==NS)throw Error('Не удалось прочитать SVG.');
+ if(root.querySelector('foreignObject'))throw Error('Встроенный HTML не поддерживается.');
+ root.querySelectorAll('script,animate,animateMotion,animateTransform,set,discard').forEach(el=>el.remove());
+ for(const el of [root,...root.querySelectorAll('*')]){
+  for(const a of [...el.attributes]){
+   if(/^on/i.test(a.localName))el.removeAttributeNode(a);
+   else if(a.localName==='href'&&a.value&&!a.value.trim().startsWith('#')&&!a.value.trim().startsWith('data:image/'))throw Error('Сначала встрой внешние ресурсы в SVG.');
+  }
+ }
+ const clean=new XMLSerializer().serializeToString(root);
+ if(/@import|<\?xml-stylesheet|url\(\s*['"]?\s*(?!#)[^\s'")]/i.test(clean))throw Error('Внешние CSS-ресурсы не поддерживаются.');
+ if(root.querySelector('image'))throw Error('В SVG есть растровое изображение. Для перекрашивания нужны векторные контуры.');
+ // Resolve CSS in an isolated document so classes and inherited paints work too.
+ const frame=document.createElement('iframe');
+ frame.setAttribute('sandbox','allow-same-origin');
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;left:-10000px;top:0;width:1024px;height:768px;visibility:hidden;pointer-events:none';
+ document.body.append(frame);
+ try{
+  const fd=frame.contentDocument;
+  fd.open();fd.write('<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:"><body>');fd.close();
+  const svg=fd.importNode(root,true);fd.body.append(svg);
+  const protectedTags=new Set(['mask','clipPath','linearGradient','radialGradient','pattern','filter']);
+  const isProtected=el=>{for(let p=el;p&&p!==svg;p=p.parentElement)if(protectedTags.has(p.localName))return true;return false;};
+  const drawable=new Set(['path','rect','circle','ellipse','polygon','polyline','line','text','tspan','use']);
+  const defaults={'stroke-width':'1px','stroke-linecap':'butt','stroke-linejoin':'miter','stroke-miterlimit':'4','stroke-dasharray':'none','stroke-dashoffset':'0px','fill-rule':'nonzero','clip-rule':'nonzero','clip-path':'none','mask':'none','vector-effect':'none','display':'inline','visibility':'visible','stop-color':'rgb(0, 0, 0)','stop-opacity':'1'};
+  const nodes=[svg,...svg.querySelectorAll('*')].filter(el=>el.namespaceURI===NS&&el.style&&!['style','title','desc','metadata','defs'].includes(el.localName));
+  // Freeze CSS as native SVG attributes before discarding style declarations.
+  const paints=nodes.map(el=>{
+   const cs=frame.contentWindow.getComputedStyle(el),extra={};
+   for(const [key,def]of Object.entries(defaults)){
+    const value=cs.getPropertyValue(key);
+    if(value&&(value!==def||el.hasAttribute(key)))extra[key]=value.replace(/url\(["']?[^#)]*#([^"')]+)["']?\)/g,'url(#$1)');
+   }
+   if(cs.transform&&cs.transform!=='none'&&!el.hasAttribute('transform'))extra.transform=cs.transform;
+   if(['text','tspan'].includes(el.localName))for(const key of ['font-family','font-size','font-weight','font-style','text-anchor','dominant-baseline','letter-spacing'])extra[key]=cs.getPropertyValue(key);
+   return {el,extra,protected:isProtected(el),fill:cs.fill,stroke:cs.stroke,fillOpacity:cs.fillOpacity,strokeOpacity:cs.strokeOpacity,opacity:cs.opacity};
+  });
+  for(const item of paints){
+   const {el,extra,fill,stroke,fillOpacity,strokeOpacity,opacity}=item;
+   el.removeAttribute('style');el.removeAttribute('class');
+   for(const [key,value]of Object.entries(extra))el.setAttribute(key,value);
+   if(item.protected){
+    if(drawable.has(el.localName)){el.setAttribute('fill',fill);el.setAttribute('stroke',stroke);el.setAttribute('fill-opacity',fillOpacity);el.setAttribute('stroke-opacity',strokeOpacity);}
+    if(opacity!=='1')el.setAttribute('opacity',opacity);
+    continue;
+   }
+   for(const key of ['fill','stroke','fill-opacity','stroke-opacity','opacity','color','filter'])el.removeAttribute(key);
+   if(opacity==='0')el.setAttribute('opacity','0');
+   if(drawable.has(el.localName)){
+    const empty=paint=>paint==='none'||paint==='transparent'||/rgba\([^)]*,\s*0(?:\.0*)?\s*\)/.test(paint);
+    const hasFill=!empty(fill)&&Number(fillOpacity)!==0,hasStroke=!empty(stroke)&&Number(strokeOpacity)!==0;
+    el.setAttribute('fill',hasFill?'white':'none');
+    if(hasFill)el.setAttribute('fill-opacity','0.5');
+    if(hasStroke){el.setAttribute('stroke','white');el.setAttribute('stroke-opacity','0.5');}
+   }
+  }
+  svg.setAttribute('fill','none');
+  svg.querySelectorAll('style').forEach(el=>el.remove());
+  return {original:clean,result:new XMLSerializer().serializeToString(svg)};
+ }finally{frame.remove();}
+}
+const blobURL=text=>URL.createObjectURL(new Blob([text],{type:'image/svg+xml'}));
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+function render(){
+ $('results').replaceChildren();$('converted').hidden=!items.length;$('count').textContent=`Готово: ${items.length}`;
+ for(const item of items){
+  const card=document.createElement('article');card.className='card';const preview=document.createElement('div');preview.className='preview';
+  for(const [label,url]of [['До',item.before],['После',item.after]]){const box=document.createElement('div');box.className='sample';const img=document.createElement('img');img.src=url;img.alt=label+': '+item.name;const caption=document.createElement('span');caption.textContent=label;box.append(img,caption);preview.append(box);}
+  const body=document.createElement('div');body.className='card-body';const name=document.createElement('div');name.className='filename';name.textContent=item.name;name.title=item.name;const btn=document.createElement('button');btn.className='secondary';btn.textContent='Скачать SVG';btn.onclick=()=>download(new Blob([item.result],{type:'image/svg+xml'}),item.name);body.append(name,btn);card.append(preview,body);$('results').append(card);
+ }
+}
+async function add(files){
+ if(busy)return;busy=true;$('files').disabled=true;$('clear').disabled=true;$('errors').textContent='';let success=0;const errors=[];
+ try{for(const file of files){$('status').textContent=`Обрабатываю: ${file.name}`;
+  try{if(!/\.svg$/i.test(file.name))throw Error('Выбери файл .svg.');if(file.size>20*1024*1024)throw Error('Максимальный размер — 20 МБ.');const data=await convert(await file.text());items.push({name:file.name,result:data.result,before:blobURL(data.original),after:blobURL(data.result)});success++;}
+  catch(e){errors.push(`${file.name}: ${e.message}`);}
+ }render();$('status').textContent=success?`Обработано файлов: ${success}. Можно скачивать.`:'';$('errors').textContent=errors.join('\n');}
+ finally{busy=false;$('files').disabled=false;$('clear').disabled=false;$('files').value='';}
+}
+$('files').onchange=e=>add([...e.target.files]);
+for(const name of ['dragenter','dragover'])$('drop').addEventListener(name,e=>{e.preventDefault();$('drop').classList.add('over');});
+$('drop').addEventListener('dragleave',()=> $('drop').classList.remove('over'));
+$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('over');add([...e.dataTransfer.files]);});
+window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+$('clear').onclick=()=>{items.forEach(x=>{URL.revokeObjectURL(x.before);URL.revokeObjectURL(x.after);});items=[];render();$('status').textContent='';$('errors').textContent='';};
+// Store-only ZIP: no network dependency; UTF-8 filenames remain unchanged.
+function zip(entries){const enc=new TextEncoder(),chunks=[],central=[];let offset=0;const used=new Set();
+ const crc=bytes=>{let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;};
+ function header(size){const bytes=new Uint8Array(size);return[bytes,new DataView(bytes.buffer)];}
+ for(const item of entries){let path=item.name;let n=2;while(used.has(path))path=`${n++}/${item.name}`;used.add(path);const name=enc.encode(path),data=enc.encode(item.result),checksum=crc(data);let [h,v]=header(30);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);v.setUint32(14,checksum,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);chunks.push(h,name,data);
+ let [c,d]=header(46);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);d.setUint32(16,checksum,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,name.length,true);d.setUint32(42,offset,true);central.push(c,name);offset+=h.length+name.length+data.length;}
+ const size=central.reduce((n,x)=>n+x.length,0);let [end,e]=header(22);e.setUint32(0,0x06054b50,true);e.setUint16(8,entries.length,true);e.setUint16(10,entries.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/zip'});
+}
+$('download-all').onclick=()=>download(zip(items),'svg-white-50.zip');
+</script></body></html>
